@@ -46,7 +46,7 @@ produces `clearsight-X.Y.Z+26.3.jar` (pins in `gradle-26.3.properties`). Files u
 `src/mc26_3/resources` replace the same-named file of `src/main`; `src/mc26_3/remove.txt` lists main
 files the 26.3 jar drops. `verifyMixinClasses` (part of `check`) fails when a mixins.json entry has no
 class in that variant. Check each jar against the Minecraft versions it claims without starting the game:
-`python C:\Users\Rasmus\.claude\skills\minecraft-mods\scripts\linkcheck.py <jar> <mapped minecraft jar>`
+`python <minecraft-mods skill>/scripts/linkcheck.py <jar> <mapped minecraft jar>`
 (plugin-gated twins report as missing on the other version; that is expected).
 
 | What | 26.1/26.2 | 26.3 | Fix |
@@ -58,4 +58,4 @@ class in that variant. Check each jar against the Minecraft versions it claims w
 | `ItemInHandRenderer` (shield height) | exists | replaced by `FirstPersonHandsAndItemsRenderer`, item drawn via `ItemStackRenderState.submit` | `shieldHeight` does nothing on 26.3, so `ClearSightGuiRegistry` hides the option there (`ClearSightMixinPlugin.shieldHookAvailable`); the saved value stays in the file |
 | Loading hooks (reload fade, level loading, title, reconfigure freeze) | on | the same hooks apply unchanged on 26.3 (no mixin error at startup, `defaultRequire` 1; 26.3 is in `knownLoadingVersion`) | Overlay behaviour (reload fade, respawn screen) not visually checked on 26.3 |
 
-Full 26.3 table: `C:\Users\Rasmus\Desktop\Ny mappe (3)\mc-26.3-splits.md`.
+Full 26.3 table: kept with the `minecraft-mods` skill.
