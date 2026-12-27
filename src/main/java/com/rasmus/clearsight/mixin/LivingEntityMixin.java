@@ -57,20 +57,15 @@ public class LivingEntityMixin {
     }
 
     private boolean clearsight$hidden(Holder<MobEffect> effect) {
-        LivingEntity self = (LivingEntity) (Object) this;
-        if (!self.level().isClientSide()) {
+        // Asked several times per tick for every living entity, almost always
+        // about another effect: those leave on the first line.
+        if (effect != MobEffects.DARKNESS && effect != MobEffects.BLINDNESS && effect != MobEffects.NAUSEA
+                || !((LivingEntity) (Object) this).level().isClientSide()) {
             return false;
         }
         ClearSightConfig config = ClearSightConfig.get();
-        if (effect == MobEffects.DARKNESS) {
-            return config.disableDarknessEffect;
-        }
-        if (effect == MobEffects.BLINDNESS) {
-            return config.disableBlindnessEffect;
-        }
-        if (effect == MobEffects.NAUSEA) {
-            return config.disableNauseaEffect;
-        }
-        return false;
+        return effect == MobEffects.DARKNESS ? config.disableDarknessEffect
+                : effect == MobEffects.BLINDNESS ? config.disableBlindnessEffect
+                : config.disableNauseaEffect;
     }
 }

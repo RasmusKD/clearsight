@@ -1,6 +1,7 @@
 package com.rasmus.clearsight.config;
 
 import me.shedaniel.autoconfig.AutoConfig;
+import me.shedaniel.autoconfig.ConfigHolder;
 import me.shedaniel.autoconfig.ConfigData;
 import me.shedaniel.autoconfig.annotation.Config;
 import me.shedaniel.autoconfig.annotation.ConfigEntry;
@@ -156,11 +157,14 @@ public class ClearSightConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     public boolean hideBiomeParticles = false;
 
+    // The holder, not the config: a reload replaces the config object.
+    private static ConfigHolder<ClearSightConfig> holder;
+
     public static void register() {
-        AutoConfig.register(ClearSightConfig.class, GsonConfigSerializer::new);
+        holder = AutoConfig.register(ClearSightConfig.class, GsonConfigSerializer::new);
     }
 
     public static ClearSightConfig get() {
-        return AutoConfig.getConfigHolder(ClearSightConfig.class).getConfig();
+        return holder.getConfig();
     }
 }
