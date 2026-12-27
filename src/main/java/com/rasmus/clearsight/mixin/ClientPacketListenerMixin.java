@@ -2,6 +2,7 @@ package com.rasmus.clearsight.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.rasmus.clearsight.FrozenFrame;
 import com.rasmus.clearsight.LoadingGate;
 import com.rasmus.clearsight.config.ClearSightConfig;
 import net.minecraft.client.Minecraft;
@@ -68,14 +69,10 @@ public class ClientPacketListenerMixin {
     private void markFreshJoin(ClientboundLoginPacket packet, CallbackInfo ci) {
         LoadingGate.hideLevelLoad = false;
         LoadingGate.worldReady = false;
-        // Proxy servers can send a second login packet with no
-        // reconfiguration phase between worlds; this is the last chance to
-        // grab the old world before it is torn down. Render thread only:
-        // the netty-thread pass must not touch the GPU.
-        Minecraft minecraft = Minecraft.getInstance();
-        if (LoadingGate.frozenFrameActive && ClearSightConfig.get().seamlessServerSwitch
-                && minecraft.isSameThread() && minecraft.level != null) {
-            com.rasmus.clearsight.FrozenFrame.capture();
+        // The new world takes over from the kept picture. The first pass runs
+        // on the network thread, which must not touch the GPU.
+        if (Minecraft.getInstance().isSameThread()) {
+            FrozenFrame.release();
         }
     }
 }

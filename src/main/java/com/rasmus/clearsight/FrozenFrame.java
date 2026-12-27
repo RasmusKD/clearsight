@@ -64,7 +64,7 @@ public final class FrozenFrame {
             }
             Vector4f fog = resolveRenderState(minecraft).levelRenderState.cameraRenderState.fogData.color;
             backgroundColor = ARGB.colorFromFloat(1.0F, fog.x, fog.y, fog.z);
-            if (texture == null || texture.getTexture() == null || texture.getTexture().isClosed()
+            if (texture == null
                     || width != target.width || height != target.height) {
                 width = target.width;
                 height = target.height;
@@ -81,9 +81,8 @@ public final class FrozenFrame {
         }
     }
 
-    /** A resource reload can close the registered texture under us. */
     public static boolean drawable() {
-        return texture != null && texture.getTexture() != null && !texture.getTexture().isClosed();
+        return texture != null;
     }
 
     public static boolean foregroundFresh() {

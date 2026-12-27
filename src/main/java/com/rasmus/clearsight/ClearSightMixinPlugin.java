@@ -28,7 +28,8 @@ public class ClearSightMixinPlugin implements IMixinConfigPlugin {
     private static boolean knownLoadingVersion() {
         String version = FabricLoader.getInstance().getModContainer("minecraft")
                 .map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("");
-        return version.startsWith("26.1") || version.startsWith("26.2") || version.startsWith("26.3");
+        return version.startsWith("26.1") || version.startsWith("26.2") || version.startsWith("26.3")
+                || version.startsWith("26.4");
     }
 
     /**
@@ -67,14 +68,10 @@ public class ClearSightMixinPlugin implements IMixinConfigPlugin {
         }
         // kennytv's mod replaces the reconfiguration screen with its own
         // bridge and does its own frame capturing; ours would be inert
-        // beside it but still burn a texture per transfer. The flag also
-        // reaches the capture hook living in the always-applied packet
-        // mixin, which this gate cannot switch off.
+        // beside it but still burn a texture per transfer.
         if (mixinClassName.endsWith("MinecraftMixin")
                 || mixinClassName.endsWith("ReconfigFreezeMixin")) {
-            boolean active = knownLoadingVersion() && !forceCloseLoaded();
-            com.rasmus.clearsight.LoadingGate.frozenFrameActive = active;
-            return active;
+            return knownLoadingVersion() && !forceCloseLoaded();
         }
         if (mixinClassName.endsWith("TitleScreenMixin")) {
             return knownLoadingVersion();
