@@ -39,17 +39,8 @@ public class HudOverlayMixin {
         }
     }
 
-    @Inject(method = "extractConfusionOverlay", at = @At("HEAD"), cancellable = true)
-    private void skipConfusionOverlay(GuiGraphicsExtractor extractor, float intensity,
-            CallbackInfo ci) {
-        if (ClearSightConfig.get().disableNauseaEffect) {
-            ci.cancel();
-        }
-    }
-
     @Inject(method = "extractSleepOverlay", at = @At("HEAD"), cancellable = true)
-    private void skipSleepOverlay(GuiGraphicsExtractor extractor,
-            net.minecraft.client.DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void skipSleepOverlay(CallbackInfo ci) {
         if (ClearSightConfig.get().hideSleepOverlay) {
             ci.cancel();
         }

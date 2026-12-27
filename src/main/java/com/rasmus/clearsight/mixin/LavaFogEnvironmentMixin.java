@@ -22,7 +22,7 @@ public class LavaFogEnvironmentMixin {
         // Seeing through lava is a see-through toggle, so it is gated.
         // See ClearSightGate.
         if (ClearSightConfig.get().clearLavaFog && ClearSightGate.allowed()) {
-            ClearSightFog.clear(fogData);
+            ClearSightFog.clearEnvironmental(fogData);
         }
     }
 }

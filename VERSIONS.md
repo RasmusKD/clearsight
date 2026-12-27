@@ -1,4 +1,8 @@
-# 26.1 vs 26.2
+# Version splits
+
+Three jars from one tree: `+26.1` (26.1.x and 26.2), `+26.3` and `+26.4`.
+
+## 26.1 vs 26.2
 
 One jar runs on both versions. The runtime uses mojmap names directly, so
 any renamed member is a hard crash on the other version. Add new finds here.
@@ -59,3 +63,16 @@ class in that variant. Check each jar against the Minecraft versions it claims w
 | Loading hooks (reload fade, level loading, title, reconfigure freeze) | on | the same hooks apply unchanged on 26.3 (no mixin error at startup, `defaultRequire` 1; 26.3 is in `knownLoadingVersion`) | Overlay behaviour (reload fade, respawn screen) not visually checked on 26.3 |
 
 Full 26.3 table: kept with the `minecraft-mods` skill.
+
+## 26.4 is a separate jar
+
+`./gradlew build -PmcTarget=26.4` produces `clearsight-X.Y.Z+26.4.jar` (pins in `gradle-26.4.properties`, `minecraft >=26.4`, Fabric
+Loader 0.20 or later). The layers stack: `src/mc26_4` over `src/mc26_3` over `src/main`, and the last same-named file wins.
+
+| What | Up to 26.3 | 26.4 | Fix |
+|---|---|---|---|
+| Kept picture | `DynamicTexture` registered with the texture manager | the class is gone: own the `GpuTexture`, wrap it in `TextureResources`, register an `ExternalTextureProvider` and close the texture yourself | `FrozenFrame` in `src/mc26_4` |
+| Weather drawing | `WeatherEffectRenderer.render` changes its parameters in every line | same | one `WeatherEffectRendererMixin` for all lines hooks `extractRenderState`, which has one overload everywhere, so nothing is collected either |
+| `LoadingOverlay` fades | the constants 1000 and 500 are in `extractRenderState` | in the private `fadeOutAnim()` and `fadeInAnim()` | `LoadingOverlayMixin` in `src/mc26_4`; a link check does not see this one, only a start does |
+| Fog, HUD and loading screen arguments | camera, mouse, `DeltaTracker` | fewer | handlers take only `CallbackInfo` |
+| Loading features | on for the versions `ClearSightMixinPlugin.knownLoadingVersion` lists | 26.4 must be listed | a new line that is not listed loses them without an error |

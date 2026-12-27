@@ -8,7 +8,7 @@ Read the `minecraft-mods` skill first. It holds the cross-mod rules: dual-versio
 
 - Java 25: `JAVA_HOME` set to a JDK 25, then `./gradlew build`. The jar is written to `build/libs/`.
 - No unit tests; the check is a clean build plus a run in a Modrinth App instance (see the skill).
-- Two jars: `./gradlew build` (26.1.x and 26.2, name `clearsight-X.Y.Z+26.1.jar`) and `./gradlew build -PmcTarget=26.3` (`+26.3`). The Legacy mixins import 26.1-only classes, so the source no longer compiles against 26.2; check the +26.1 jar against 26.2 with `linkcheck.py` (see VERSIONS.md) instead. Renamed vanilla members are listed in `VERSIONS.md`; add new finds there.
+- Three jars: `./gradlew build` (26.1.x and 26.2, name `clearsight-X.Y.Z+26.1.jar`) and `./gradlew build -PmcTarget=26.3` (`+26.3`) and `-PmcTarget=26.4` (`+26.4`). The Legacy mixins import 26.1-only classes, so the source no longer compiles against 26.2; check the +26.1 jar against 26.2 with `linkcheck.py` (see VERSIONS.md) instead. Renamed vanilla members are listed in `VERSIONS.md`; add new finds there.
 - Mixin pairs for renamed classes are selected by `ClearSightMixinPlugin`; hooks that cannot apply on an unknown MC version switch themselves off.
 
 ## Release

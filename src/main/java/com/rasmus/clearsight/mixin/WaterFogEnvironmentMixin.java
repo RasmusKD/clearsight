@@ -25,7 +25,7 @@ public class WaterFogEnvironmentMixin {
     private void pushFogAway(FogData fogData, Camera camera, ClientLevel level,
             float renderDistance, DeltaTracker deltaTracker, CallbackInfo ci) {
         if (ClearSightConfig.get().clearWaterFog) {
-            ClearSightFog.clear(fogData);
+            ClearSightFog.clearEnvironmental(fogData);
         }
     }
 }

@@ -2,9 +2,6 @@ package com.rasmus.clearsight.mixin;
 
 import com.rasmus.clearsight.ClearSightFog;
 import com.rasmus.clearsight.config.ClearSightConfig;
-import net.minecraft.client.Camera;
-import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.fog.FogData;
 import net.minecraft.client.renderer.fog.FogRenderer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,9 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class FogRendererMixin {
 
     @Inject(method = "setupFog", at = @At("RETURN"))
-    private void clearRenderDistanceFog(Camera camera, int renderDistanceChunks,
-            DeltaTracker deltaTracker, float darkenWorldAmount, ClientLevel level,
-            CallbackInfoReturnable<FogData> cir) {
+    private void clearRenderDistanceFog(CallbackInfoReturnable<FogData> cir) {
         if (ClearSightConfig.get().clearDistanceFog) {
             ClearSightFog.clearRenderDistance(cir.getReturnValue());
         }

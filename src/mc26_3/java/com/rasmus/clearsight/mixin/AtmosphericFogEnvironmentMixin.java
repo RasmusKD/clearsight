@@ -59,7 +59,7 @@ public class AtmosphericFogEnvironmentMixin {
             float renderDistance, DeltaTracker deltaTracker, CallbackInfo ci) {
         ClearSightConfig config = ClearSightConfig.get();
         if (config.clearDistanceFog) {
-            ClearSightFog.clear(fogData);
+            ClearSightFog.clearEnvironmental(fogData);
         } else if (config.clearNetherFog && level.dimension() == Level.NETHER) {
             ClearSightFog.clearEnvironmental(fogData);
         }

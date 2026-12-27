@@ -2,7 +2,6 @@ package com.rasmus.clearsight.mixin;
 
 import com.rasmus.clearsight.LoadingGate;
 import com.rasmus.clearsight.config.ClearSightConfig;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -49,16 +48,14 @@ public class LevelLoadingScreenMixin {
     }
 
     @Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-    private void hideForeground(GuiGraphicsExtractor extractor, int mouseX, int mouseY,
-            float partialTick, CallbackInfo ci) {
+    private void hideForeground(CallbackInfo ci) {
         if (clearsight$hidden()) {
             ci.cancel();
         }
     }
 
     @Inject(method = "extractBackground", at = @At("HEAD"), cancellable = true)
-    private void hideBackground(GuiGraphicsExtractor extractor, int mouseX, int mouseY,
-            float partialTick, CallbackInfo ci) {
+    private void hideBackground(CallbackInfo ci) {
         if (clearsight$hidden()) {
             ci.cancel();
         }

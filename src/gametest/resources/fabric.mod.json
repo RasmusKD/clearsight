@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "clearsight-test",
+  "version": "1.0.0",
+  "name": "Clear Sight client gametest",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "com.rasmus.clearsight.test.ClearSightClientGameTest"
+    ]
+  },
+  "depends": {
+    "clearsight": "*"
+  }
+}

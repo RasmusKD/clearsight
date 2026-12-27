@@ -1,5 +1,6 @@
 package com.rasmus.clearsight.mixin;
 
+import com.llamalad7.mixinextras.sugar.Local;
 import com.rasmus.clearsight.FrozenFrame;
 import com.rasmus.clearsight.config.ClearSightConfig;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -28,8 +29,8 @@ public class ReconfigFreezeMixin {
     }
 
     @Inject(method = "extractBackground", at = @At("HEAD"), cancellable = true)
-    private void freezeBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-            float partialTick, CallbackInfo ci) {
+    private void freezeBackground(CallbackInfo ci,
+            @Local(argsOnly = true) GuiGraphicsExtractor graphics) {
         if (clearsight$frozen()) {
             Screen self = (Screen) (Object) this;
             graphics.fill(0, 0, self.width, self.height, FrozenFrame.backgroundColor());
@@ -39,8 +40,7 @@ public class ReconfigFreezeMixin {
     }
 
     @Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-    private void freezeForeground(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-            float partialTick, CallbackInfo ci) {
+    private void freezeForeground(CallbackInfo ci) {
         if (clearsight$frozen() && FrozenFrame.foregroundFresh()) {
             ci.cancel();
         }
